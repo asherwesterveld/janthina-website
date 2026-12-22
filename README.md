@@ -32,7 +32,7 @@ Your Cast receiver URL will be:
 
 ## Register in Google Cast Developer Console
 
-1. Open App ID **`788D3B5E`** in the [Google Cast SDK Developer Console](https://cast.google.com/publish/).
+1. Open App ID **`750848E1`** in the [Google Cast SDK Developer Console](https://cast.google.com/publish/).
 2. Change **Receiver Type** from *Styled Media Receiver* to **Custom Receiver**.
 3. Set **Receiver Application URL** to your GitHub Pages `cast/` URL (HTTPS required).
 4. Save and wait a few minutes for propagation (or reboot your Cast device / clear Google Play Services cache).
