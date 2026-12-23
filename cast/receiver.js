@@ -1,7 +1,6 @@
 (() => {
   const NAMESPACE = 'urn:x-cast:app.janthina.cast';
   const SPEED_STEPS = [0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
-  const LYRICS_TRACK_ID = 9001;
 
   const lyricsOverlayEl = document.getElementById('lyrics-overlay');
   const lyricsListEl = document.getElementById('lyrics-list');
@@ -15,7 +14,8 @@
 
   let hasNativeOverlay = false;
   let activeLyricIndex = -1;
-  let currentVttBlobUrl = null;
+  let activeLyricsTrackId = null;
+  let lastVttKey = '';
 
   const overlayState = {
     mediaKind: 'music',
@@ -182,41 +182,35 @@
     return out.join('\n');
   }
 
-  function attachLyricsVttIfOverlay() {
-    if (!hasNativeOverlay) return;
-    const info = playerManager.getMediaInformation();
-    if (!info) return;
+  function syncNativeLyricsTrack() {
+    const ttm =
+      typeof playerManager.getTextTracksManager === 'function'
+        ? playerManager.getTextTracksManager()
+        : null;
+    if (!ttm || !hasNativeOverlay || isSpokenWord()) return;
 
-    let vttUrl = overlayState.lyricsVttUrl || '';
-    if (!vttUrl && Array.isArray(overlayState.lyrics) && overlayState.lyrics.length > 0) {
-      if (currentVttBlobUrl) {
-        URL.revokeObjectURL(currentVttBlobUrl);
-        currentVttBlobUrl = null;
-      }
-      const blob = new Blob([buildVttFromLines(overlayState.lyrics)], {
-        type: 'text/vtt',
-      });
-      currentVttBlobUrl = URL.createObjectURL(blob);
-      vttUrl = currentVttBlobUrl;
+    let vttUri = overlayState.lyricsVttUrl || '';
+    if (!vttUri && Array.isArray(overlayState.lyrics) && overlayState.lyrics.length > 0) {
+      vttUri = `data:text/vtt;charset=utf-8,${encodeURIComponent(
+        buildVttFromLines(overlayState.lyrics),
+      )}`;
     }
 
-    const otherTracks = (Array.isArray(info.tracks) ? info.tracks : []).filter(
-      (t) => t.trackId !== LYRICS_TRACK_ID,
-    );
-    if (vttUrl) {
-      const track = new cast.framework.messages.Track(
-        LYRICS_TRACK_ID,
-        cast.framework.messages.TrackType.TEXT,
-      );
-      track.trackContentId = vttUrl;
+    if (vttUri && vttUri !== lastVttKey) {
+      const track = ttm.createTrack();
       track.trackContentType = 'text/vtt';
+      track.trackContentId = vttUri;
       track.subtype = cast.framework.messages.TextTrackType.SUBTITLES;
       track.name = 'Lyrics';
       track.language = 'en';
-      info.tracks = [...otherTracks, track];
-    } else {
-      info.tracks = otherTracks;
+      ttm.addTracks([track]);
+      activeLyricsTrackId = track.trackId;
+      lastVttKey = vttUri;
     }
+
+    ttm.setActiveByIds(
+      overlayState.showLyrics && activeLyricsTrackId != null ? [activeLyricsTrackId] : [],
+    );
   }
 
   function renderDomLyrics() {
@@ -224,6 +218,7 @@
     activeLyricIndex = -1;
     const lines = overlayState.lyrics;
     const shouldShow =
+      !hasNativeOverlay &&
       overlayState.showLyrics &&
       !isSpokenWord() &&
       Array.isArray(lines) &&
@@ -283,6 +278,7 @@
       speedPillEl.classList.add('hidden');
     }
     renderDomLyrics();
+    syncNativeLyricsTrack();
   }
 
   function applyPlaybackSpeed(speed) {
@@ -356,6 +352,7 @@
         overlayState.showLyrics = !overlayState.showLyrics;
         syncUserActionStates();
         renderDomLyrics();
+        syncNativeLyricsTrack();
         emit({
           type: 'LYRICS_VISIBILITY_CHANGED',
           showLyrics: overlayState.showLyrics,
@@ -382,6 +379,8 @@
   );
 
   playerManager.addEventListener(cast.framework.events.EventType.PLAYER_LOAD_COMPLETE, () => {
+    activeLyricsTrackId = null;
+    lastVttKey = '';
     const info = playerManager.getMediaInformation();
     if (info && info.customData && info.customData.kind) {
       overlayState.mediaKind = info.customData.kind;
@@ -393,6 +392,7 @@
       applyPlaybackSpeed(overlayState.speed);
     }
     refreshAllControls();
+    syncNativeLyricsTrack();
   });
 
   // Two-way custom channel (backward compatible when data.type is omitted)
