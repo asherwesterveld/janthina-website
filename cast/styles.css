@@ -60,12 +60,14 @@ body.display-tv .lyrics-overlay {
   width: 44%;
 }
 
-/* Touch displays without native OS overlay: upper safe area */
+/* Touch displays (Nest Hub): cleanly over right/artwork area above scrub bar */
 body.display-touch .lyrics-overlay {
-  top: 56px;
-  right: 24px;
-  width: 52%;
-  max-height: 60vh;
+  top: 28px;
+  right: 28px;
+  bottom: 200px;
+  width: 46%;
+  background: rgba(14, 14, 18, 0.84);
+  backdrop-filter: blur(12px);
 }
 
 .lyrics-list {

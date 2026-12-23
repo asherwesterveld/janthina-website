@@ -115,9 +115,14 @@
     const UserAction = cast.framework.messages.UserAction;
     const UserActionState = cast.framework.messages.UserActionState;
     const existing = Array.isArray(info.userActionStates) ? info.userActionStates : [];
-    const filtered = existing.filter((s) => s.userAction !== UserAction.LIKE);
+    const filtered = existing.filter(
+      (s) => s.userAction !== UserAction.LIKE && s.userAction !== UserAction.LYRICS,
+    );
     if (!isSpokenWord() && overlayState.isFavorite) {
       filtered.push(new UserActionState(UserAction.LIKE));
+    }
+    if (!isSpokenWord() && UserAction.LYRICS && overlayState.showLyrics && hasLyricsContent()) {
+      filtered.push(new UserActionState(UserAction.LYRICS));
     }
     info.userActionStates = filtered;
   }
@@ -219,7 +224,6 @@
     activeLyricIndex = -1;
     const lines = overlayState.lyrics;
     const shouldShow =
-      !hasNativeOverlay &&
       overlayState.showLyrics &&
       !isSpokenWord() &&
       Array.isArray(lines) &&
@@ -238,16 +242,9 @@
       lyricsListEl.appendChild(p);
     });
 
-    if (isTouchDisplay() && typeof controls.getSafeAreaHeight === 'function') {
-      const safeH = controls.getSafeAreaHeight();
-      if (safeH > 0) {
-        lyricsOverlayEl.style.maxHeight = `${Math.max(120, safeH - 72)}px`;
-      }
-    } else {
-      lyricsOverlayEl.style.maxHeight = '';
-    }
-
+    lyricsOverlayEl.style.maxHeight = '';
     lyricsOverlayEl.classList.remove('hidden');
+    updateActiveLyric(playerManager.getCurrentTimeSec() || 0);
   }
 
   function updateActiveLyric(currentSec) {
@@ -286,7 +283,6 @@
       speedPillEl.classList.add('hidden');
     }
     renderDomLyrics();
-    attachLyricsVttIfOverlay();
   }
 
   function applyPlaybackSpeed(speed) {
@@ -358,6 +354,7 @@
         });
       } else if (userActionRequest.userAction === UserAction.LYRICS) {
         overlayState.showLyrics = !overlayState.showLyrics;
+        syncUserActionStates();
         renderDomLyrics();
         emit({
           type: 'LYRICS_VISIBILITY_CHANGED',
