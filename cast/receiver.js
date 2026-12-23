@@ -209,13 +209,27 @@
   }
 
   function applyPlaybackSpeed(speed) {
-    const clamped = Math.min(2.0, Math.max(0.75, Number(speed || 1.0)));
+    const clamped = Math.min(3.0, Math.max(0.5, Number(speed || 1.0)));
     overlayState.speed = clamped;
     speedPillEl.textContent = formatSpeed(clamped);
     try {
-      playerManager.setPlaybackRate(clamped);
+      const mediaEl =
+        (typeof playerManager.getMediaElement === 'function'
+          ? playerManager.getMediaElement()
+          : null) || document.querySelector('video, audio');
+      if (mediaEl) {
+        mediaEl.defaultPlaybackRate = clamped;
+        mediaEl.playbackRate = clamped;
+      }
     } catch (_) {
-      // Ignore if player not yet loaded
+      // Ignore if media element not yet available
+    }
+    if (clamped <= 2.0 && typeof playerManager.setPlaybackRate === 'function') {
+      try {
+        playerManager.setPlaybackRate(clamped);
+      } catch (_) {
+        // Ignore if player not yet loaded
+      }
     }
   }
 
@@ -285,6 +299,10 @@
     cast.framework.ui.PlayerDataEventType.PLAYBACK_RATE_CHANGED,
     (e) => {
       if (typeof e.value === 'number' && Number.isFinite(e.value)) {
+        // Cast protocol caps native SET_PLAYBACK_RATE at 2.0; ignore it overwriting custom speeds > 2.0.
+        if (Math.abs(e.value - 2.0) < 0.01 && overlayState.speed > 2.0) {
+          return;
+        }
         overlayState.speed = e.value;
         speedPillEl.textContent = formatSpeed(e.value);
       }
@@ -296,6 +314,12 @@
     () => syncOverlayVisibility(),
   );
 
+  playerManager.addEventListener(cast.framework.events.EventType.PLAYING, () => {
+    if (Math.abs(overlayState.speed - 1.0) > 0.01) {
+      applyPlaybackSpeed(overlayState.speed);
+    }
+  });
+
   playerManager.addEventListener(cast.framework.events.EventType.PLAYER_LOAD_COMPLETE, () => {
     const info = playerManager.getMediaInformation();
     if (info && info.customData && info.customData.kind) {
@@ -304,7 +328,7 @@
     if (info && info.contentId && !overlayState.itemId) {
       overlayState.itemId = info.contentId;
     }
-    if (isSpokenWord() && overlayState.speed !== 1.0) {
+    if (Math.abs(overlayState.speed - 1.0) > 0.01) {
       applyPlaybackSpeed(overlayState.speed);
     }
     refreshAllControls();
