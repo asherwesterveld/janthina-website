@@ -15,72 +15,7 @@
     <div id="lyrics-list" class="lyrics-list"></div>
   </div>
 
-  <div id="touch-shell" class="touch-shell hidden">
-    <div id="touch-bg" class="touch-bg"></div>
-
-    <div id="touch-idle" class="touch-idle">
-      <img class="touch-idle-logo" src="../assets/janthina-full-logo.svg" alt="Janthina" />
-      <p class="touch-idle-text">Ready to cast</p>
-    </div>
-
-    <div id="touch-player" class="touch-player hidden">
-      <div id="touch-main" class="touch-main">
-        <div class="touch-meta">
-          <img class="touch-brand" src="../assets/janthina-full-logo.svg" alt="Janthina" />
-          <p id="touch-album" class="touch-album"></p>
-          <h1 id="touch-title" class="touch-title"></h1>
-          <p id="touch-artist" class="touch-artist"></p>
-        </div>
-
-        <div class="touch-stage">
-          <img id="touch-art" class="touch-art" alt="" />
-          <div id="touch-lyrics-panel" class="touch-lyrics-panel hidden" aria-label="Synced lyrics">
-            <div id="touch-lyrics-list" class="touch-lyrics-list"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="touch-scrub">
-        <span id="touch-time-cur" class="touch-time">0:00</span>
-        <div id="touch-seek-bar" class="touch-seek-bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
-          <div class="touch-seek-track">
-            <div id="touch-seek-fill" class="touch-seek-fill"></div>
-          </div>
-          <div id="touch-seek-thumb" class="touch-seek-thumb"></div>
-        </div>
-        <span id="touch-time-dur" class="touch-time touch-time-dur">0:00</span>
-      </div>
-
-      <div class="touch-controls">
-        <div class="touch-slot touch-slot-side">
-          <button id="btn-fav" class="touch-btn" type="button" aria-label="Toggle favorite"></button>
-          <button id="btn-speed" class="touch-speed-pill hidden" type="button" aria-label="Playback speed">1×</button>
-        </div>
-
-        <div class="touch-slot touch-slot-center">
-          <button id="btn-prev" class="touch-btn" type="button" aria-label="Previous"></button>
-          <button id="btn-play" class="touch-btn touch-btn-play" type="button" aria-label="Play or pause"></button>
-          <button id="btn-next" class="touch-btn" type="button" aria-label="Next"></button>
-        </div>
-
-        <div class="touch-slot touch-slot-side touch-slot-right">
-          <button id="btn-lyrics" class="touch-btn hidden" type="button" aria-label="Toggle lyrics"></button>
-        </div>
-      </div>
-    </div>
-
-    <div id="up-next-drawer" class="up-next-drawer hidden" aria-label="Up Next queue">
-      <div id="up-next-handle" class="up-next-handle" role="button" tabindex="0" aria-expanded="false">
-        <div class="up-next-grip"></div>
-        <div class="up-next-handle-row">
-          <span id="up-next-title" class="up-next-title">Up Next</span>
-          <span id="up-next-preview" class="up-next-preview"></span>
-          <span id="up-next-chevron" class="up-next-chevron" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div id="up-next-carousel" class="up-next-carousel"></div>
-    </div>
-  </div>
+  <button id="speed-pill" class="speed-pill hidden" type="button" aria-label="Playback speed">1.0×</button>
 
   <script src="./receiver.js"></script>
 </body>
