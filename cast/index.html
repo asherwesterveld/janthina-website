@@ -9,62 +9,14 @@
   <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
 </head>
 <body>
-  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
-  <div class="scrim" aria-hidden="true"></div>
+  <cast-media-player id="player"></cast-media-player>
 
-  <div class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <img src="../assets/janthina-full-logo.svg" alt="Janthina" class="brand-logo" />
-      </div>
-      <div id="status-badge" class="badge hidden" aria-live="polite"></div>
-    </header>
-
-    <main id="stage" class="stage">
-      <section class="now-playing">
-        <div class="art-wrap">
-          <img id="album-art" class="album-art hidden" alt="Album art" />
-          <div id="art-placeholder" class="art-placeholder">
-            <img src="../assets/janthina-j-logo.svg" alt="" class="placeholder-logo" />
-          </div>
-        </div>
-
-        <div class="meta">
-          <h1 id="track-title" class="title">Ready to cast</h1>
-          <p id="track-artist" class="artist">Open Janthina on your phone to start listening</p>
-          <p id="track-album" class="album"></p>
-
-          <div class="progress-wrap">
-            <div class="progress-bar">
-              <div id="progress-fill" class="progress-fill"></div>
-            </div>
-            <div class="time-row">
-              <span id="time-elapsed">0:00</span>
-              <span id="time-duration">0:00</span>
-            </div>
-          </div>
-
-          <div class="controls">
-            <button id="btn-prev" class="ctrl-btn" type="button" aria-label="Previous">⏮</button>
-            <button id="btn-play" class="ctrl-btn primary" type="button" aria-label="Play or pause">▶</button>
-            <button id="btn-next" class="ctrl-btn" type="button" aria-label="Next">⏭</button>
-          </div>
-        </div>
-      </section>
-
-      <aside id="lyrics-panel" class="lyrics-panel hidden" aria-label="Synced lyrics">
-        <div id="lyrics-list" class="lyrics-list"></div>
-      </aside>
-    </main>
-
-    <footer id="up-next-strip" class="up-next hidden">
-      <div class="up-next-label">Up Next</div>
-      <div id="up-next-items" class="up-next-items"></div>
-    </footer>
+  <div id="lyrics-overlay" class="lyrics-overlay hidden" aria-label="Synced lyrics">
+    <div id="lyrics-list" class="lyrics-list"></div>
   </div>
 
-  <!-- Headless audio element managed by CAF (avoids default cast-media-player overlay) -->
-  <audio id="player" autoplay></audio>
+  <button id="speed-pill" class="speed-pill hidden" type="button" aria-label="Playback speed">1.0×</button>
+
   <script src="./receiver.js"></script>
 </body>
 </html>
