@@ -239,6 +239,7 @@
   }, 500);
 
   const options = new cast.framework.CastReceiverOptions();
+  options.mediaElement = document.getElementById('player');
   options.customNamespaces = {
     [NAMESPACE]: cast.framework.system.MessageType.JSON,
   };
