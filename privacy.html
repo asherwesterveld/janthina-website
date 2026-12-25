@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy &amp; Security Policy — Janthina</title>
+  <meta name="description" content="Privacy and security policy for Janthina, a self-hosted Jellyfin music, audiobook, and podcast client." />
+  <link rel="icon" type="image/png" href="./assets/janthina_icon.png" />
+  <style>
+    :root {
+      --bg: #110f16;
+      --surface: #1a1724;
+      --fg: #f5eefc;
+      --muted: #b8aec9;
+      --brand-start: #aa5cc3;
+      --brand-end: #00a4dc;
+      --accent: #b784e8;
+      --accent-soft: rgba(170, 92, 195, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(170, 92, 195, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(0, 164, 220, 0.16) 0%, transparent 48%),
+        var(--bg);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    main {
+      max-width: 760px;
+      width: 100%;
+      background: rgba(26, 23, 36, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(16px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+    a.back {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    a.back:hover { text-decoration: underline; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+    }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 1.15rem;
+      color: var(--fg);
+    }
+    p, li {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li + li { margin-top: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      vertical-align: top;
+    }
+    th {
+      color: var(--fg);
+      font-weight: 600;
+    }
+    td a, p a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    td a:hover, p a:hover { text-decoration: underline; }
+    code {
+      background: var(--accent-soft);
+      color: #d9b8f8;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <div class="brand-left">
+        <a href="./"><img src="./assets/janthina-full-logo.svg" alt="Janthina" class="brand-logo" /></a>
+      </div>
+      <a class="back" href="./">← Back to Janthina</a>
+    </div>
+
+    <h1>Privacy &amp; Security Policy</h1>
+    <p>
+      Janthina has <strong>no analytics, ads, or telemetry</strong>. Your music, audiobooks, credentials, and listening
+      history stay between your device and your own self-hosted Jellyfin server (plus any RSS podcast feeds you choose
+      to subscribe to).
+    </p>
+
+    <h2>Data Storage &amp; Network Security</h2>
+    <ul>
+      <li>
+        <strong>Access tokens:</strong> Stored in platform secure storage
+        (<code>flutter_secure_storage</code> — Android Keystore / iOS Keychain), never in SQLite or URLs persisted on disk.
+      </li>
+      <li>
+        <strong>Local library cache:</strong> Offline catalog metadata, podcast state, and bookmarks are cached locally
+        on your device in SQLite without storing server URLs or credentials.
+      </li>
+      <li>
+        <strong>Cleartext traffic &amp; TLS:</strong> Android <code>network_security_config.xml</code> trusts both
+        system and user-installed certificates for homelab TLS and permits cleartext HTTP
+        (<code>cleartextTrafficPermitted="true"</code>) so self-hosted, LAN, and Tailscale Jellyfin servers as well as
+        <code>http://</code> podcast RSS feeds work. HTTPS is recommended for remote connections.
+      </li>
+      <li>
+        <strong>External links &amp; OPML:</strong> External URLs and imported OPML feed URLs are validated with
+        <code>isSafeHttpUrl()</code> (<code>http</code>/<code>https</code> with a non-empty host) before launching or subscribing.
+      </li>
+      <li>
+        <strong>On-device podcast ad skipping:</strong> Audio boundary analysis, acoustic fingerprinting, and speech/ad
+        classification run locally on your device. Podcast audio and transcripts are never uploaded to third-party servers.
+      </li>
+    </ul>
+
+    <h2>Optional Third-Party Services</h2>
+    <p>
+      The only optional external APIs used by Janthina are listed below, and each can be disabled in
+      <strong>Settings → Privacy &amp; External Lookups</strong> (or turned off together via Strict Self-Hosted Mode):
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Purpose</th>
+          <th>Setting to Disable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://lrclib.net">LRCLIB</a></td>
+          <td>Time-synced lyrics fallback when Jellyfin has none</td>
+          <td>Settings → Privacy → Online lyrics fallback</td>
+        </tr>
+        <tr>
+          <td>Deezer / iTunes</td>
+          <td>30s previews, new releases, related artists, podcast search</td>
+          <td>Settings → Privacy → Music discovery &amp; previews</td>
+        </tr>
+        <tr>
+          <td>MusicBrainz</td>
+          <td>Upcoming artist concerts</td>
+          <td>Settings → Privacy → Music discovery &amp; previews</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      If you enable Chromecast in the standard Android or iOS build, your device discovers and streams directly to Cast
+      devices on your local network using the Google Cast SDK and the Janthina Cast Web Receiver. The Android
+      <code>foss</code> flavor excludes the Google Cast SDK and ML Kit GenAI dependencies completely.
+    </p>
+
+    <h2>Reporting a Security Vulnerability</h2>
+    <p>
+      If you discover a security issue, please report it privately via
+      <a href="https://github.com/asherwesterveld/janthina-app/security/advisories">GitHub Security Advisories</a>
+      on the repository instead of opening a public issue. Include steps to reproduce and affected versions/platforms.
+    </p>
+
+    <footer>
+      Applies to <code>app.janthina.player</code> · <a href="./">janthina.app</a>
+    </footer>
+  </main>
+</body>
+</html>
