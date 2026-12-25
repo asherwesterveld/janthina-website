@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "7a9b4c2e-8f1d-4e5a-9b3c-6d2f1a8e4c70",
+    "name": "Janthina",
+    "description": "Companion plugin for Janthina: per-user podcast sync, smart mixes, preferences sync, and media requests.",
+    "overview": "Adds cross-device RSS podcast sync, smart recommendation mixes, preference syncing, and media requests to Jellyfin for the Janthina client.",
+    "owner": "asherwesterveld",
+    "category": "Music",
+    "imageUrl": "https://janthina.app/assets/janthina_icon.png",
+    "versions": [
+      {
+        "version": "0.1.8.0",
+        "changelog": "Split tag inheritance (Option B2), Christmas Music genre defaults, admin config API, feature-flag enforcement, and SQLite maintenance.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/asherwesterveld/janthina-plugin/releases/latest/download/janthina-plugin.zip",
+        "checksum": "",
+        "timestamp": "2026-12-24T18:00:00Z"
+      }
+    ]
+  }
+]

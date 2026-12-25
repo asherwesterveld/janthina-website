@@ -43,12 +43,60 @@
       backdrop-filter: blur(16px);
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-snail {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(170, 92, 195, 0.65);
+      box-shadow: 0 8px 24px rgba(170, 92, 195, 0.35);
+      background: #000;
     }
     .brand-logo {
-      height: 58px;
+      height: 54px;
       width: auto;
       display: block;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    a.button.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .repo-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .repo-box button {
+      background: var(--accent-soft);
+      color: #e6d2fc;
+      border: 1px solid rgba(183, 132, 232, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .repo-box button:hover {
+      background: rgba(170, 92, 195, 0.3);
     }
     p {
       color: var(--muted);
@@ -110,27 +158,40 @@
 <body>
   <main>
     <div class="brand">
+      <img src="./assets/janthina_snail.gif" alt="Janthina snail" class="hero-snail" />
       <img src="./assets/janthina-full-logo.svg" alt="Janthina" class="brand-logo" />
     </div>
     <p>
-      A fast, Material You client for <strong>Jellyfin</strong> music, audiobooks, and direct-RSS podcasts —
-      complete with smart mixes, offline downloads, Chromecast casting, and live synced lyrics.
+      A fast, opinionated Flutter client for <strong>Jellyfin</strong> music, audiobooks, and direct-RSS podcasts —
+      complete with smart mixes, offline-first downloads, Google Cast, Android Auto, and on-device ad skipping.
     </p>
     <div class="features">
       <div class="card">
         <strong>Music &amp; Smart Mixes</strong>
-        <span>Gapless playback, ReplayGain, AudioMuse-AI mixes, and instant radio queues.</span>
+        <span>Gapless playback, ReplayGain, seasonal &amp; mood mixes, optional AudioMuse-AI, and instant radio queues.</span>
       </div>
       <div class="card">
         <strong>Podcasts &amp; Audiobooks</strong>
-        <span>Direct RSS inbox, auto-downloads, bookmarks, chapters, and per-show playback speeds.</span>
+        <span>Direct RSS inbox, cross-device sync, chapters, bookmarks, per-show speeds, and on-device ad skipping.</span>
       </div>
       <div class="card">
-        <strong>Custom Cast Receiver</strong>
-        <span>Full-screen album art, Up Next strip, touch controls, and optional synced lyrics on TVs &amp; Nest Hubs.</span>
+        <strong>Smart Offline Downloads</strong>
+        <span>Unmetered background refresh, offline mutation queue, and priority eviction with storage caps.</span>
+      </div>
+      <div class="card">
+        <strong>Cast, Car &amp; Adaptive UI</strong>
+        <span>Android &amp; iOS Google Cast, AirPlay, Android Auto browse tree, and responsive phone/iPad layouts.</span>
       </div>
     </div>
-    <a class="button" href="./cast/">Open Cast Web Receiver →</a>
+    <div class="actions">
+      <a class="button" href="./cast/">Open Cast Web Receiver →</a>
+      <a class="button secondary" href="https://github.com/asherwesterveld/janthina-app">App Repo</a>
+      <a class="button secondary" href="https://github.com/asherwesterveld/janthina-plugin">Plugin Repo</a>
+    </div>
+    <div class="repo-box">
+      <span><strong>Jellyfin Plugin Repo:</strong> <code id="manifest-url">https://janthina.app/plugin-manifest.json</code></span>
+      <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('manifest-url').textContent); this.textContent='Copied!'; setTimeout(() => this.textContent='Copy URL', 1500);">Copy URL</button>
+    </div>
     <footer>
       Cast App ID: <code>750848E1</code> · Custom namespace: <code>urn:x-cast:app.janthina.cast</code>
     </footer>
