@@ -9,12 +9,12 @@
     "imageUrl": "https://janthina.app/assets/janthina_icon.png",
     "versions": [
       {
-        "version": "0.1.8.0",
-        "changelog": "Split tag inheritance (Option B2), Christmas Music genre defaults, admin config API, feature-flag enforcement, and SQLite maintenance.",
+        "version": "0.2.0.0",
+        "changelog": "Public beta v0.2 — split tag inheritance, admin config API, feature-flag enforcement, SQLite maintenance task, NuGet NU1903 fix, shared Dart/C# contract fixtures, and auth test suite.",
         "targetAbi": "12.4.0.0",
-        "sourceUrl": "https://github.com/asherwesterveld/janthina-plugin/releases/latest/download/janthina-plugin.zip",
-        "checksum": "",
-        "timestamp": "2026-12-24T18:00:00Z"
+        "sourceUrl": "https://github.com/asherwesterveld/janthina-plugin/releases/download/v0.2/Janthina_0.2.0.0.zip",
+        "checksum": "7ddc928be3edc265386dd45beba2013c",
+        "timestamp": "2026-12-26T16:37:35Z"
       }
     ]
   }
