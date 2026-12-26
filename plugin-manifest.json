@@ -6,7 +6,7 @@
     "overview": "Adds cross-device RSS podcast sync, smart recommendation mixes, preference syncing, and media requests to Jellyfin for the Janthina client.",
     "owner": "asherwesterveld",
     "category": "Music",
-    "imageUrl": "https://janthina.app/assets/janthina_icon.png",
+    "imageUrl": "https://janthina.app/assets/janthina_plugin_banner.png",
     "versions": [
       {
         "version": "0.2.0.0",
