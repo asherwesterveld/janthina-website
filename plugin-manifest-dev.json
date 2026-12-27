@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "7a9b4c2e-8f1d-4e5a-9b3c-6d2f1a8e4c70",
+    "name": "Janthina",
+    "description": "Companion plugin for Janthina (dev channel): rolling builds from the dev branch.",
+    "overview": "Dev-channel Jellyfin plugin repository for testing Janthina features before stable releases.",
+    "owner": "asherwesterveld",
+    "category": "Music",
+    "imageUrl": "https://janthina.app/assets/janthina_plugin_banner.png",
+    "versions": [
+      {
+        "version": "0.2.1",
+        "changelog": "Initial dev channel pointing to rolling dev-latest prereleases. Push to janthina-plugin dev branch and paste manifest-entry-dev.json here to test.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/asherwesterveld/janthina-plugin/releases/download/dev-latest/Janthina_dev.zip",
+        "checksum": "",
+        "timestamp": "2026-12-26T23:54:21Z"
+      }
+    ]
+  }
+]
