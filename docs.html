@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Docs &amp; Setup — Janthina</title>
+  <meta name="description" content="Setup guide for the Janthina Jellyfin companion plugin, Google Sheets two-way request sync, and on-device podcast ad analysis." />
+  <link rel="icon" type="image/png" href="./assets/janthina_icon.png" />
+  <style>
+    :root {
+      --bg: #110f16;
+      --surface: #1a1724;
+      --surface-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --fg: #f5eefc;
+      --muted: #b8aec9;
+      --brand-start: #aa5cc3;
+      --brand-end: #00a4dc;
+      --accent: #b784e8;
+      --accent-soft: rgba(170, 92, 195, 0.18);
+      --warn-soft: rgba(245, 189, 65, 0.14);
+      --warn-border: rgba(245, 189, 65, 0.38);
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --ok-border: rgba(52, 211, 153, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(170, 92, 195, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 90% 92%, rgba(0, 164, 220, 0.15) 0%, transparent 48%),
+        var(--bg);
+      color: var(--fg);
+      padding: 28px 16px 56px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: rgba(26, 23, 36, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 24px 36px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+    }
+    @media (min-width: 640px) {
+      .container { padding: 36px 40px 44px; }
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--fg);
+    }
+    .brand img { height: 34px; width: auto; display: block; }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .nav-pills a:hover {
+      background: var(--accent-soft);
+      color: var(--fg);
+      border-color: rgba(183, 132, 232, 0.4);
+    }
+    h1 { font-size: 1.7rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 1.28rem;
+      margin: 34px 0 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    h3 { font-size: 1rem; margin: 20px 0 8px; color: var(--fg); }
+    p { color: var(--muted); margin: 0 0 12px; font-size: 0.96rem; }
+    ul, ol { color: var(--muted); padding-left: 20px; margin: 8px 0 14px; font-size: 0.94rem; }
+    li { margin-bottom: 6px; }
+    li strong, p strong { color: var(--fg); }
+    a.link { color: var(--accent); text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+    code {
+      background: var(--accent-soft);
+      color: #e4ccfc;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+    }
+    pre {
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #ece3f9;
+      margin: 10px 0 16px;
+    }
+    .repo-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+    .repo-box button {
+      background: var(--accent-soft);
+      color: #efe2fd;
+      border: 1px solid rgba(183, 132, 232, 0.38);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .repo-box button:hover { background: rgba(170, 92, 195, 0.32); }
+    .callout {
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      margin: 14px 0;
+    }
+    .callout.warn {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: #fdeab8;
+    }
+    .callout.ok {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: #ccf5e5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .card strong { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+    .card span, .card p { font-size: 0.86rem; color: var(--muted); margin: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.86rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 700;
+    }
+    td { color: var(--muted); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    .chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: #e4ccfc;
+      background: var(--accent-soft);
+      border: 1px solid rgba(183, 132, 232, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./">
+        <img src="./assets/janthina-full-logo.svg" alt="Janthina" />
+      </a>
+      <nav class="nav-pills" aria-label="Documentation sections">
+        <a href="#plugin">Plugin Setup</a>
+        <a href="#sheets">Google Sheets Sync</a>
+        <a href="#ad-analysis">Ad Analysis</a>
+        <a href="#export">Data Export</a>
+        <a href="./">← Home</a>
+      </nav>
+    </header>
+
+    <h1>Documentation &amp; Setup</h1>
+    <p>
+      Everything you need to install the optional Jellyfin companion plugin, connect two-way Google Sheets media request sync, and understand how Janthina's 100% on-device podcast ad skipping works.
+    </p>
+
+    <!-- 1. PLUGIN SETUP -->
+    <h2 id="plugin">1. Companion Jellyfin Plugin Setup</h2>
+    <p>
+      <code>Jellyfin.Plugin.Janthina</code> is an optional companion plugin targeting <strong>Jellyfin 12.4 (.NET 10)</strong>. Janthina works standalone for basic Jellyfin playback and local podcasts; installing the plugin unlocks cross-device sync and smart mixes.
+    </p>
+
+    <div class="repo-box">
+      <span><strong>Stable Repo:</strong> <code id="stable-url">https://janthina.app/plugin-manifest.json</code></span>
+      <button type="button" onclick="copyText('stable-url', this)">Copy URL</button>
+    </div>
+    <div class="repo-box">
+      <span><strong>Dev Repo (testing):</strong> <code id="dev-url">https://janthina.app/plugin-manifest-dev.json</code></span>
+      <button type="button" onclick="copyText('dev-url', this)">Copy URL</button>
+    </div>
+
+    <ol>
+      <li>Open <strong>Jellyfin Dashboard → Plugins → Repositories → Add</strong>.</li>
+      <li>Paste the stable manifest URL (or dev URL if testing prerelease builds).</li>
+      <li>Open <strong>Catalog → General → Janthina</strong>, click <strong>Install</strong>, and restart Jellyfin.</li>
+      <li>In the Janthina app, pull to refresh Home (or open <strong>Settings → Companion Plugin</strong>) — capabilities are detected automatically via <code>GET /Janthina/capabilities</code>.</li>
+    </ol>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Podcast &amp; Settings Sync</strong>
+        <span>Per-user podcast subscriptions, inbox state, playback progress (with tombstones), followed artists, and app preferences.</span>
+      </div>
+      <div class="card">
+        <strong>Smart Mixes &amp; AudioMuse-AI</strong>
+        <span>Supermix, On Repeat, Discover Mix, Forgotten Favorites, Mood/Season Speed Dial caching, and optional AudioMuse-AI URL.</span>
+      </div>
+      <div class="card">
+        <strong>Media Requests &amp; Admin</strong>
+        <span>In-app request queue (<code>/Janthina/requests</code>), optional Google Sheets sync, and admin config API (<code>/Janthina/admin/config</code>).</span>
+      </div>
+    </div>
+
+    <p>
+      Source &amp; manual install instructions live in the <a class="link" href="https://github.com/asherwesterveld/janthina-plugin">janthina-plugin repository</a>.
+    </p>
+
+    <!-- 2. GOOGLE SHEETS SYNC -->
+    <h2 id="sheets">2. Google Sheets Two-Way Request Sync (Optional)</h2>
+    <p>
+      Let users request missing songs, albums, or audiobooks directly inside Janthina and manage fulfillment status from a Google Sheet.
+    </p>
+
+    <div class="callout warn">
+      <strong>Upgrading from an older script?</strong> Back up the Sheet first and deploy the matching <code>Code.gs</code> and plugin together. Reserve columns <strong>K–M</strong> for revision tracking (move any custom notes out of those columns) and retire old script deployments so they cannot overwrite versioned rows.
+    </div>
+
+    <ol>
+      <li>Create a dedicated Google Sheet and open <strong>Extensions → Apps Script</strong>.</li>
+      <li>Paste <a class="link" href="https://github.com/asherwesterveld/janthina-plugin/blob/main/google-apps-script/Code.gs"><code>google-apps-script/Code.gs</code></a> into the script editor.</li>
+      <li>Set <code>SECRET</code> to a private, non-empty random value. Never commit it to source control.</li>
+      <li>Click <strong>Deploy → New deployment → Web app</strong>:
+        <ul>
+          <li><strong>Execute as:</strong> <code>Me</code></li>
+          <li><strong>Who has access:</strong> <code>Anyone</code> (protected by your matching <code>SECRET</code>)</li>
+        </ul>
+      </li>
+      <li>Authorize the script and copy the generated <strong>Web App URL</strong>.</li>
+      <li>In <strong>Jellyfin Dashboard → Plugins → Janthina</strong>, enter the Web App URL and the exact matching <strong>Secret</strong>. Leaving either blank disables sync.</li>
+      <li>Click <strong>Sync with Google Sheet</strong> once as an admin to create the baseline.</li>
+      <li>Going forward, edit only column <strong>H (<code>Status</code>)</strong> using <code>pending</code>, <code>fulfilled</code>, or <code>rejected</code>. Changes sync when you trigger manual sync or during daily Jellyfin maintenance.</li>
+    </ol>
+
+    <!-- 3. AD ANALYSIS -->
+    <h2 id="ad-analysis">3. On-Device Podcast Ad Analysis</h2>
+    <div class="callout ok">
+      <strong>Privacy first:</strong> Zero podcast audio or transcripts are ever uploaded to any cloud or third-party AI server. Every stage runs locally on your phone.
+    </div>
+
+    <h3>4-Stage Pipeline</h3>
+    <div class="grid">
+      <div class="card">
+        <strong>Stage 1 — Audio Scan &amp; Fingerprints</strong>
+        <span>Decodes local audio to 16 kHz mono PCM, computes 5s RMS energy &amp; zero-crossing rate, finds silence/music transitions, and matches 32-bin acoustic fingerprints against known intros, outros, and repeated ads.</span>
+      </div>
+      <div class="card">
+        <strong>Stage 2 — Transcript &amp; DAI Alignment</strong>
+        <span>If an RSS <code>&lt;podcast:transcript&gt;</code> exists, spot-transcribes anchors to measure Dynamic Ad Insertion (DAI) drift and flag missing spoken ad gaps. Otherwise runs silence-aware full on-device STT (24–34s chunks, 800ms trailing silence pad, up to 6 hours).</span>
+      </div>
+      <div class="card">
+        <strong>Stage 3 — Semantic Classification</strong>
+        <span>Sends candidate chunks (always keeping intro, outro, and sponsor regions) plus show-notes sponsors, show priors, and few-shot feedback examples to the on-device LLM. Keyword/sponsor heuristics run alongside as fallback.</span>
+      </div>
+      <div class="card">
+        <strong>Stage 4 — Merge &amp; Playback</strong>
+        <span>Merges overlapping ranges (≤5s gap) while preserving user-confirmed and undone segments. High-confidence segments (≥0.85) auto-skip with an Undo pill; lower-confidence hits show a centered <strong>Skip Ad</strong> button.</span>
+      </div>
+    </div>
+
+    <h3>Android vs iOS</h3>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Android (<code>AdSkipBridge.kt</code>)</th>
+            <th>iOS (<code>AdSkipBridge.swift</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Audio Decoding</strong></td>
+            <td><code>MediaExtractor</code> + <code>MediaCodec</code> (16 kHz mono PCM)</td>
+            <td><code>AVFoundation</code> (<code>AVAssetReader</code>, 16 kHz mono PCM)</td>
+          </tr>
+          <tr>
+            <td><strong>On-Device Speech-to-Text</strong></td>
+            <td>ML Kit GenAI <code>SpeechRecognition</code> (silence-split 24–34s chunks, live % &amp; ETA callback)</td>
+            <td>Apple Speech (<code>SFSpeechRecognizer</code> with on-device mode when available)</td>
+          </tr>
+          <tr>
+            <td><strong>On-Device LLM</strong></td>
+            <td>Gemini Nano via Android AICore / ML Kit Prompt API</td>
+            <td>Apple Intelligence via <code>FoundationModels</code> (iOS 26+)</td>
+          </tr>
+          <tr>
+            <td><strong>Background Charging Sweep</strong></td>
+            <td><code>WorkManager</code> + foreground service notification (processes full inbox)</td>
+            <td><code>BGProcessingTask</code> with <code>requiresExternalPower = true</code> (capped at 2 episodes per sweep)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>How It Improves Over Time</h3>
+    <div class="grid">
+      <div class="card">
+        <strong>With On-Device LLM (Adaptive)</strong>
+        <span>Toggling <strong>Ad</strong> ON/OFF in the transcript updates 4 local tables: few-shot prompt examples (<code>podcast_ad_examples</code>), 32-bin acoustic fingerprints (<code>podcast_ad_fingerprints</code>), show priors (<code>podcast_show_priors</code>), and protected segments (<code>podcast_ad_segments</code>).</span>
+      </div>
+      <div class="card">
+        <strong>Without On-Device LLM (Fallback)</strong>
+        <span>Acoustic fingerprints and DAI transcript-gap detection still learn and auto-skip accurately. Keyword + show-notes sponsor heuristics (confidence 0.65) surface the <strong>Skip Ad</strong> button rather than blind auto-skipping.</span>
+      </div>
+    </div>
+    <p>
+      Toggling <strong>Ad</strong> OFF on a single transcript cue carves out <em>only that cue</em> — preserving any valid left or right ad portion — and feeds a negative example back to that show. Normal <code>+30s</code> skipping is intentionally ignored so user-skipped content never pollutes ad learning.
+    </p>
+
+    <h3>Exact On-Device LLM Prompt</h3>
+    <pre><code>Identify ONLY non-content segments to skip (15+ seconds long):
+1. Paid podcast ad reads / sponsor breaks,
+2. Host self-promotions (book pre-orders, merch, newsletter, Patreon/membership plugs), and
+3. Opening intros, cold-open clip teasers, or trailer montages in the first 3 minutes before the main episode conversation begins.
+BOUNDARY RULE: endMs MUST be the exact timestamp of the FIRST cue where normal episode content resumes. Do NOT include normal conversation after the ad/intro ends.
+Ignore casual topic mentions, listener boosts/donations, and community events.
+Return ONLY a JSON array: [{"startMs": int, "endMs": int, "snippet": "short quote"}].
+If there are no ads, self-promos, or teasers, return [].</code></pre>
+    <p>
+      Dynamic context appended per chunk: extracted show-notes sponsors, show priors (<code>avgIntroMs</code>, <code>avgOutroMs</code>, <code>adZones</code>), up to 3 confirmed <code>AD</code> examples, up to 2 <code>NOT_AD</code> false-positive examples, and timestamped transcript cues (<code>[startMs] text</code>, capped at 6,000 chars).
+    </p>
+
+    <h3>Built-In Heuristic Keywords (24 Phrases)</h3>
+    <p>Matched alongside dynamic sponsor names extracted from episode show notes:</p>
+    <div class="chips">
+      <span class="chip">brought to you by</span>
+      <span class="chip">sponsored by</span>
+      <span class="chip">sponsor of today</span>
+      <span class="chip">our sponsor</span>
+      <span class="chip">thanks to our sponsor</span>
+      <span class="chip">this episode is supported by</span>
+      <span class="chip">check out our sponsor</span>
+      <span class="chip">promo code</span>
+      <span class="chip">use code</span>
+      <span class="chip">offer code</span>
+      <span class="chip">special offer</span>
+      <span class="chip">head to </span>
+      <span class="chip">free shipping</span>
+      <span class="chip">percent off</span>
+      <span class="chip">% off</span>
+      <span class="chip">squarespace</span>
+      <span class="chip">betterhelp</span>
+      <span class="chip">athletic greens</span>
+      <span class="chip">ag1</span>
+      <span class="chip">nordvpn</span>
+      <span class="chip">factor meals</span>
+      <span class="chip">liquid iv</span>
+      <span class="chip">shopify.com/</span>
+      <span class="chip">hellofresh</span>
+    </div>
+
+    <!-- 4. DATA EXPORT -->
+    <h2 id="export">4. Exporting Ad Analysis Data for Tuning</h2>
+    <p>
+      To review false positives, missed ads (false negatives), boundaries, and keyword hits over time:
+    </p>
+    <ol>
+      <li>Open <strong>Settings → Podcasts</strong>.</li>
+      <li>Optional: enable <strong>Keep historical ad &amp; transcript data</strong> to retain transcripts and ad history even after episodes leave your inbox.</li>
+      <li>Tap <strong>Export Ad Analysis Data</strong> to generate a JSON report containing active detected segments, user-confirmed false negatives, dismissed false positives, learned examples, show priors, fingerprint metadata, and transcripts — then share or save it via the system share sheet.</li>
+    </ol>
+
+    <footer>
+      <span>Janthina — <code>janthina.app</code></span>
+      <span><a class="link" href="./">Home</a> · <a class="link" href="./cast/">Cast Receiver</a> · <a class="link" href="./privacy.html">Privacy</a></span>
+    </footer>
+  </div>
+
+  <script>
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text);
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1500);
+    }
+  </script>
+</body>
+</html>
